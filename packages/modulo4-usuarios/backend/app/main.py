@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Depends, HTTPException, status
-from motor.motor_asyncio import AsyncClient
+from motor.motor_asyncio import AsyncIOMotorClient
 from app.config import settings
 from app.security import verify_token
 from contextlib import asynccontextmanager
@@ -7,12 +7,12 @@ from typing import Optional
 from bson.objectid import ObjectId
 
 # Cliente MongoDB global
-mongodb_client: AsyncClient = None
+mongodb_client: AsyncIOMotorClient = None
 db = None
 
 async def connect_to_mongo():
     global mongodb_client, db
-    mongodb_client = AsyncClient(settings.database_url)
+    mongodb_client = AsyncIOMotorClient(settings.database_url)
     db = mongodb_client[settings.database_name]
     
     # Crear índices

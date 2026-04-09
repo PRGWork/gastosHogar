@@ -1,0 +1,53 @@
+.alertas-lista {
+  display: grid;
+  gap: 16px;
+}
+
+.alerta-card {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+}
+
+.alerta-card strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+.alerta-detalle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  color: #475569;
+}
+
+.alerta-estado {
+  margin-top: 12px;
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.alerta-activa {
+  background: #d1fae5;
+  color: #166534;
+}
+
+.alerta-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.alerta-estado:not(.alerta-activa):not(.alerta-pendiente) {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.sin-datos {
+  color: #475569;
+  padding: 14px;
+}

@@ -1,0 +1,44 @@
+.modulo2-dashboard {
+  padding: 24px;
+}
+
+.modulo2-dashboard .dashboard-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.modulo2-dashboard .panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+}
+
+.modulo2-dashboard h2 {
+  margin-bottom: 16px;
+}
+
+.modulo2-dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modulo2-dashboard th,
+.modulo2-dashboard td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modulo2-dashboard .sin-datos {
+  color: #475569;
+  padding: 20px;
+}
+
+.modulo2-dashboard .btn-secundario {
+  border: 1px solid #0f172a;
+  background: transparent;
+  color: #0f172a;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}

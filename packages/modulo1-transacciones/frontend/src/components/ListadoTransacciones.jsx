@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import transaccionService from '../services/transaccionService';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -12,11 +12,7 @@ function ListadoTransacciones({ actualizadores, usuarioId }) {
   const [total, setTotal] = useState(0);
   const ITEMS_POR_PAGINA = 10;
 
-  useEffect(() => {
-    cargarTransacciones();
-  }, [pagina, actualizadores]);
-
-  const cargarTransacciones = async () => {
+  const cargarTransacciones = useCallback(async () => {
     try {
       setCargando(true);
       setError('');
@@ -36,7 +32,11 @@ function ListadoTransacciones({ actualizadores, usuarioId }) {
     } finally {
       setCargando(false);
     }
-  };
+  }, [pagina, usuarioId]);
+
+  useEffect(() => {
+    cargarTransacciones();
+  }, [cargarTransacciones, actualizadores]);
 
   const manejarEliminar = async (id) => {
     if (window.confirm('¿Estás seguro de que deseas eliminar esta transacción?')) {

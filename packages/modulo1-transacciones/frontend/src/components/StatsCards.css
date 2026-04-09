@@ -1,0 +1,35 @@
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  border-radius: 18px;
+  padding: 20px;
+  color: white;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+}
+
+.card-secondary {
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+}
+
+.card-tertiary {
+  background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%);
+}
+
+.card span {
+  opacity: 0.85;
+}
+
+.card strong {
+  font-size: 1.5rem;
+}

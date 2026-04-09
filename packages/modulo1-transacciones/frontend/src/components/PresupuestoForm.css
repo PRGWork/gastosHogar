@@ -1,0 +1,40 @@
+.presupuesto-form {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.presupuesto-form h3 {
+  margin-bottom: 12px;
+}
+
+.presupuesto-form label {
+  display: block;
+  margin-bottom: 12px;
+  color: #334155;
+}
+
+.presupuesto-form input,
+.presupuesto-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+.presupuesto-form .btn-primario {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: none;
+  background: #16a34a;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.error-mensaje {
+  margin-bottom: 12px;
+  color: #b91c1c;
+}

@@ -1,17 +1,17 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from motor.motor_asyncio import AsyncClient, AsyncSession
+from motor.motor_asyncio import AsyncIOMotorClient
 from app.config import settings
 from app.routers import transacciones
 
 # Cliente MongoDB global
-mongodb_client: AsyncClient = None
+mongodb_client: AsyncIOMotorClient = None
 db = None
 
 async def connect_to_mongo():
     global mongodb_client, db
-    mongodb_client = AsyncClient(settings.database_url)
+    mongodb_client = AsyncIOMotorClient(settings.database_url)
     db = mongodb_client[settings.database_name]
     print("✅ Conectado a MongoDB")
 

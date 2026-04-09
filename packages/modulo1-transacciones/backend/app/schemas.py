@@ -7,7 +7,7 @@ class TransaccionBase(BaseModel):
     monto: float = Field(..., gt=0)
     categoria_id: str
     usuario_id: str
-    tipo: str = Field(default="gasto", regex="^(gasto|ingreso)$")
+    tipo: str = Field(default="gasto", pattern="^(gasto|ingreso)$")
     notas: Optional[str] = None
     fecha: Optional[datetime] = None
 

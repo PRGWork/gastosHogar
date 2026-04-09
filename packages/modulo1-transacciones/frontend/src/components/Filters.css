@@ -1,0 +1,28 @@
+.filters-card {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.06);
+}
+
+.filter-group {
+  flex: 1 1 220px;
+}
+
+.filter-group label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: #334155;
+}
+
+.filter-group input,
+.filter-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+}

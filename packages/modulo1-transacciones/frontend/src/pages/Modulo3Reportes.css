@@ -1,0 +1,45 @@
+.modulo3-reportes {
+  padding: 24px;
+}
+
+.modulo3-reportes .dashboard-content {
+  display: grid;
+  gap: 24px;
+}
+
+.modulo3-reportes .dashboard-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.modulo3-reportes .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.modulo3-reportes .chart-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+.modulo3-reportes .transactions-section {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+.modulo3-reportes .transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modulo3-reportes .transactions-header p {
+  color: #475569;
+}

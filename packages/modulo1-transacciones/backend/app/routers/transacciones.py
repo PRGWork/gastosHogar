@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Query, Depends
 from fastapi.responses import JSONResponse
-from motor.motor_asyncio import AsyncDatabase
+from motor.motor_asyncio import AsyncIOMotorDatabase
 from bson import ObjectId
 from datetime import datetime
 from app import main
@@ -14,7 +14,7 @@ from app.schemas import (
 
 router = APIRouter()
 
-def get_db() -> AsyncDatabase:
+def get_db() -> AsyncIOMotorDatabase:
     return main.db
 
 @router.get("/", response_model=dict)
@@ -24,7 +24,7 @@ async def obtener_transacciones(
     tipo: Optional[str] = Query(None),
     skip: int = Query(0, ge=0),
     limit: int = Query(10, ge=1, le=100),
-    db: AsyncDatabase = Depends(get_db)
+    db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Obtener todas las transacciones con paginación"""
     try:
@@ -60,7 +60,7 @@ async def obtener_transacciones(
 @router.get("/{transaccion_id}")
 async def obtener_transaccion(
     transaccion_id: str,
-    db: AsyncDatabase = Depends(get_db)
+    db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Obtener una transacción por ID"""
     try:
@@ -78,7 +78,7 @@ async def obtener_transaccion(
 @router.post("/")
 async def crear_transaccion(
     transaccion: TransaccionCreate,
-    db: AsyncDatabase = Depends(get_db)
+    db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Crear una nueva transacción"""
     try:
@@ -110,7 +110,7 @@ async def crear_transaccion(
 async def actualizar_transaccion(
     transaccion_id: str,
     transaccion: TransaccionUpdate,
-    db: AsyncDatabase = Depends(get_db)
+    db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Actualizar una transacción"""
     try:
@@ -141,7 +141,7 @@ async def actualizar_transaccion(
 @router.delete("/{transaccion_id}")
 async def eliminar_transaccion(
     transaccion_id: str,
-    db: AsyncDatabase = Depends(get_db)
+    db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Eliminar una transacción"""
     try:
@@ -163,7 +163,7 @@ async def eliminar_transaccion(
 async def obtener_resumen(
     usuario_id: str = Query(...),
     mes: Optional[str] = Query(None),
-    db: AsyncDatabase = Depends(get_db)
+    db: AsyncIOMotorDatabase = Depends(get_db)
 ):
     """Obtener resumen de transacciones"""
     try:

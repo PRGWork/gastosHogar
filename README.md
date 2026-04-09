@@ -30,7 +30,7 @@ gestionHogar/
 - Backend: FastAPI
 - Frontend: React
 
-### Módulo 3: Reportes y Análisis ⏳
+### Módulo 3: Reportes y Análisis ✅
 **Persona 3 - Full Stack (Python + React)**
 - Backend: FastAPI
 - Frontend: React
@@ -118,7 +118,7 @@ Ver [SETUP_GUIA.md](./SETUP_GUIA.md) para instalación detallada.
 |--------|---------|----------|--------|
 | 1 - Transacciones | 5001 | 3000 | ✅ |
 | 2 - Categorías | 5002 | 3001 | ⏳ |
-| 3 - Reportes | 5003 | 3002 | ⏳ |
+| 3 - Reportes | 5003 | 3002 | ✅ |
 | 4 - Usuarios | 5004 | 3003 | ⏳ |
 
 ## 📚 Documentación
